@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #fafbfc;
+  color: #1a202c;
+}
+
+code {
+  font-family: 'JetBrains Mono', source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* Government UI Components */
+@layer components {
+  .gov-card {
+    @apply bg-white border border-gray-200 rounded-lg shadow-gov;
+  }
+  
+  .gov-card-header {
+    @apply px-6 py-4 border-b border-gray-200 bg-gray-50/50 rounded-t-lg;
+  }
+  
+  .gov-btn-primary {
+    @apply inline-flex items-center px-4 py-2 bg-gov-sidebar-800 text-white text-sm font-medium rounded-md
+           hover:bg-gov-sidebar-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gov-sidebar-600
+           transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .gov-btn-secondary {
+    @apply inline-flex items-center px-4 py-2 bg-white text-gov-gray-700 text-sm font-medium rounded-md
+           border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 
+           focus:ring-gray-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .gov-btn-danger {
+    @apply inline-flex items-center px-4 py-2 bg-gov-accent-red text-white text-sm font-medium rounded-md
+           hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500
+           transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .gov-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md text-sm
+           focus:outline-none focus:ring-2 focus:ring-gov-sidebar-500/20 focus:border-gov-sidebar-600
+           placeholder-gray-400 transition-all;
+  }
+  
+  .gov-select {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md text-sm bg-white
+           focus:outline-none focus:ring-2 focus:ring-gov-sidebar-500/20 focus:border-gov-sidebar-600
+           transition-all;
+  }
+  
+  .gov-table {
+    @apply w-full text-sm;
+  }
+  
+  .gov-table thead {
+    @apply bg-gray-50 border-b border-gray-200;
+  }
+  
+  .gov-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-gov-gray-600 uppercase tracking-wide;
+  }
+  
+  .gov-table td {
+    @apply px-4 py-3 border-b border-gray-100;
+  }
+  
+  .gov-table tbody tr {
+    @apply hover:bg-gray-50/80 transition-colors;
+  }
+  
+  .gov-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .gov-badge-success {
+    @apply gov-badge bg-green-50 text-gov-accent-green border border-green-200;
+  }
+  
+  .gov-badge-error {
+    @apply gov-badge bg-red-50 text-gov-accent-red border border-red-200;
+  }
+  
+  .gov-badge-warning {
+    @apply gov-badge bg-amber-50 text-gov-accent-amber border border-amber-200;
+  }
+  
+  .gov-badge-info {
+    @apply gov-badge bg-blue-50 text-gov-accent-blue border border-blue-200;
+  }
+  
+  .gov-badge-neutral {
+    @apply gov-badge bg-gray-100 text-gov-gray-600 border border-gray-200;
+  }
+}
+
+/* Prevent text flipping in contentEditable editors */
+[contenteditable] {
+  direction: ltr !important;
+  unicode-bidi: normal !important;
+  text-orientation: mixed !important;
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  text-transform: none !important;
+}
+
+[contenteditable] * {
+  direction: ltr !important;
+  unicode-bidi: normal !important;
+}
+
+@layer utilities {
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+}
